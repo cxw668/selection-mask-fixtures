@@ -1,0 +1,559 @@
+{
+  "version": "1.0.0",
+  "generator": "selection-fixtures",
+  "maskSpec": {
+    "format": "8bit grayscale PNG",
+    "encoding": "0=background, 1..254=instance id, 255=reserved",
+    "sizeMatchesSource": true
+  },
+  "tools": [
+    "rectangle",
+    "lasso",
+    "auto",
+    "text"
+  ],
+  "cases": [
+    {
+      "id": "rect_single_01",
+      "tool": "rectangle",
+      "image": "images/rect_single_01.png",
+      "mask": "masks/rect_single_01.png",
+      "preview": "previews/rect_single_01.png",
+      "annotation": "annotations/rect_single_01.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.275,
+      "expect": {
+        "minIoU": 0.99,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "单个轴对齐矩形，最基础路径",
+      "tags": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "rect_multi_03",
+      "tool": "rectangle",
+      "image": "images/rect_multi_03.png",
+      "mask": "masks/rect_multi_03.png",
+      "preview": "previews/rect_multi_03.png",
+      "annotation": "annotations/rect_multi_03.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1,
+        2,
+        3
+      ],
+      "selectedRatio": 0.2907,
+      "expect": {
+        "minIoU": 0.99,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "三个不相交矩形，验证多实例 id 递增",
+      "tags": [
+        "multi-instance"
+      ]
+    },
+    {
+      "id": "rect_edge_align",
+      "tool": "rectangle",
+      "image": "images/rect_edge_align.png",
+      "mask": "masks/rect_edge_align.png",
+      "preview": "previews/rect_edge_align.png",
+      "annotation": "annotations/rect_edge_align.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1,
+        2
+      ],
+      "selectedRatio": 0.5,
+      "expect": {
+        "minIoU": 0.99,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "矩形贴合画布边界，验证 clamp 与 1px 误差",
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "rect_degenerate_1px",
+      "tool": "rectangle",
+      "image": "images/rect_degenerate_1px.png",
+      "mask": "masks/rect_degenerate_1px.png",
+      "preview": "previews/rect_degenerate_1px.png",
+      "annotation": "annotations/rect_degenerate_1px.json",
+      "width": 640,
+      "height": 400,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.0015,
+      "expect": {
+        "minIoU": 0.9,
+        "maxPixelDiffRatio": 0.02
+      },
+      "note": "1px 高的退化矩形，验证不崩溃且面积>0",
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "rect_overlap_2",
+      "tool": "rectangle",
+      "image": "images/rect_overlap_2.png",
+      "mask": "masks/rect_overlap_2.png",
+      "preview": "previews/rect_overlap_2.png",
+      "annotation": "annotations/rect_overlap_2.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1,
+        2
+      ],
+      "selectedRatio": 0.355,
+      "expect": {
+        "minIoU": 0.97,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "两个矩形相交，验证后选覆盖前的层级规则",
+      "tags": [
+        "overlap",
+        "z-order"
+      ]
+    },
+    {
+      "id": "lasso_convex_star",
+      "tool": "lasso",
+      "image": "images/lasso_convex_star.png",
+      "mask": "masks/lasso_convex_star.png",
+      "preview": "previews/lasso_convex_star.png",
+      "annotation": "annotations/lasso_convex_star.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.107,
+      "expect": {
+        "minIoU": 0.95,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "12 边形凸形套索",
+      "tags": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "lasso_concave_crescent",
+      "tool": "lasso",
+      "image": "images/lasso_concave_crescent.png",
+      "mask": "masks/lasso_concave_crescent.png",
+      "preview": "previews/lasso_concave_crescent.png",
+      "annotation": "annotations/lasso_concave_crescent.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.2142,
+      "expect": {
+        "minIoU": 0.95,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "强凹形（月牙），验证 fillRule",
+      "tags": [
+        "concave"
+      ]
+    },
+    {
+      "id": "lasso_self_intersect",
+      "tool": "lasso",
+      "image": "images/lasso_self_intersect.png",
+      "mask": "masks/lasso_self_intersect.png",
+      "preview": "previews/lasso_self_intersect.png",
+      "annotation": "annotations/lasso_self_intersect.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.0995,
+      "expect": {
+        "minIoU": 0.9,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "自交多边形，验证 evenodd / nonzero 填充规则一致性",
+      "tags": [
+        "self-intersect"
+      ]
+    },
+    {
+      "id": "lasso_high_point_count",
+      "tool": "lasso",
+      "image": "images/lasso_high_point_count.png",
+      "mask": "masks/lasso_high_point_count.png",
+      "preview": "previews/lasso_high_point_count.png",
+      "annotation": "annotations/lasso_high_point_count.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.1627,
+      "expect": {
+        "minIoU": 0.95,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "200 点密集套索，验证采样与性能",
+      "tags": [
+        "performance"
+      ]
+    },
+    {
+      "id": "lasso_with_hole",
+      "tool": "lasso",
+      "image": "images/lasso_with_hole.png",
+      "mask": "masks/lasso_with_hole.png",
+      "preview": "previews/lasso_with_hole.png",
+      "annotation": "annotations/lasso_with_hole.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.2611,
+      "expect": {
+        "minIoU": 0.93,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "外轮廓+内孔，验证 subtract 模式",
+      "tags": [
+        "hole",
+        "composite"
+      ]
+    },
+    {
+      "id": "lasso_off_canvas",
+      "tool": "lasso",
+      "image": "images/lasso_off_canvas.png",
+      "mask": "masks/lasso_off_canvas.png",
+      "preview": "previews/lasso_off_canvas.png",
+      "annotation": "annotations/lasso_off_canvas.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.9302,
+      "expect": {
+        "minIoU": 0.97,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "控制点落在画布外，验证裁剪",
+      "tags": [
+        "edge-case"
+      ]
+    },
+    {
+      "id": "lasso_multi_island",
+      "tool": "lasso",
+      "image": "images/lasso_multi_island.png",
+      "mask": "masks/lasso_multi_island.png",
+      "preview": "previews/lasso_multi_island.png",
+      "annotation": "annotations/lasso_multi_island.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1,
+        2
+      ],
+      "selectedRatio": 0.1445,
+      "expect": {
+        "minIoU": 0.95,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "同一次套索操作产出两个岛屿",
+      "tags": [
+        "multi-instance"
+      ]
+    },
+    {
+      "id": "auto_single_subject",
+      "tool": "auto",
+      "image": "images/auto_single_subject.png",
+      "mask": "masks/auto_single_subject.png",
+      "preview": "previews/auto_single_subject.png",
+      "annotation": "annotations/auto_single_subject.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.1507,
+      "expect": {
+        "minIoU": 0.97,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "单主体自动选区，最基础路径",
+      "tags": [
+        "smoke"
+      ]
+    },
+    {
+      "id": "auto_multi_subject",
+      "tool": "auto",
+      "image": "images/auto_multi_subject.png",
+      "mask": "masks/auto_multi_subject.png",
+      "preview": "previews/auto_multi_subject.png",
+      "annotation": "annotations/auto_multi_subject.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1,
+        2,
+        3
+      ],
+      "selectedRatio": 0.1182,
+      "expect": {
+        "minIoU": 0.95,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "三个主体，验证实例拆分",
+      "tags": [
+        "multi-instance"
+      ]
+    },
+    {
+      "id": "auto_low_contrast",
+      "tool": "auto",
+      "image": "images/auto_low_contrast.png",
+      "mask": "masks/auto_low_contrast.png",
+      "preview": "previews/auto_low_contrast.png",
+      "annotation": "annotations/auto_low_contrast.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.139,
+      "expect": {
+        "minIoU": 0.9,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "低对比度前景，验证容差策略",
+      "tags": [
+        "low-contrast"
+      ]
+    },
+    {
+      "id": "auto_textured_bg",
+      "tool": "auto",
+      "image": "images/auto_textured_bg.png",
+      "mask": "masks/auto_textured_bg.png",
+      "preview": "previews/auto_textured_bg.png",
+      "annotation": "annotations/auto_textured_bg.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.1436,
+      "expect": {
+        "minIoU": 0.92,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "强纹理背景，验证抗噪与边缘贴合",
+      "tags": [
+        "noise"
+      ]
+    },
+    {
+      "id": "auto_small_object",
+      "tool": "auto",
+      "image": "images/auto_small_object.png",
+      "mask": "masks/auto_small_object.png",
+      "preview": "previews/auto_small_object.png",
+      "annotation": "annotations/auto_small_object.json",
+      "width": 640,
+      "height": 400,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.0162,
+      "expect": {
+        "minIoU": 0.85,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "小目标（占比约 3%），验证最小选区面积阈值",
+      "tags": [
+        "small-object"
+      ]
+    },
+    {
+      "id": "auto_touching_objects",
+      "tool": "auto",
+      "image": "images/auto_touching_objects.png",
+      "mask": "masks/auto_touching_objects.png",
+      "preview": "previews/auto_touching_objects.png",
+      "annotation": "annotations/auto_touching_objects.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1,
+        2
+      ],
+      "selectedRatio": 0.1049,
+      "expect": {
+        "minIoU": 0.9,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "两主体边缘相接，验证是否粘连成一个实例",
+      "tags": [
+        "touching"
+      ]
+    },
+    {
+      "id": "text_en_single_line",
+      "tool": "text",
+      "image": "images/text_en_single_line.png",
+      "mask": "masks/text_en_single_line.png",
+      "preview": "previews/text_en_single_line.png",
+      "annotation": "annotations/text_en_single_line.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.216,
+      "expect": {
+        "minIoU": 0.95,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "单行英文，字符级+行级 quad",
+      "tags": [
+        "smoke",
+        "ocr"
+      ]
+    },
+    {
+      "id": "text_zh_single_line",
+      "tool": "text",
+      "image": "images/text_zh_single_line.png",
+      "mask": "masks/text_zh_single_line.png",
+      "preview": "previews/text_zh_single_line.png",
+      "annotation": "annotations/text_zh_single_line.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.216,
+      "expect": {
+        "minIoU": 0.95,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "单行中文，验证 CJK 字距与切割",
+      "tags": [
+        "ocr",
+        "cjk"
+      ]
+    },
+    {
+      "id": "text_multi_line",
+      "tool": "text",
+      "image": "images/text_multi_line.png",
+      "mask": "masks/text_multi_line.png",
+      "preview": "previews/text_multi_line.png",
+      "annotation": "annotations/text_multi_line.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1,
+        2,
+        3
+      ],
+      "selectedRatio": 0.4455,
+      "expect": {
+        "minIoU": 0.95,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "多行段落，验证行合并与排序",
+      "tags": [
+        "multi-line"
+      ]
+    },
+    {
+      "id": "text_mixed_digit",
+      "tool": "text",
+      "image": "images/text_mixed_digit.png",
+      "mask": "masks/text_mixed_digit.png",
+      "preview": "previews/text_mixed_digit.png",
+      "annotation": "annotations/text_mixed_digit.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.1657,
+      "expect": {
+        "minIoU": 0.95,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "中英数混排 + 标点",
+      "tags": [
+        "mixed"
+      ]
+    },
+    {
+      "id": "text_small_size",
+      "tool": "text",
+      "image": "images/text_small_size.png",
+      "mask": "masks/text_small_size.png",
+      "preview": "previews/text_small_size.png",
+      "annotation": "annotations/text_small_size.json",
+      "width": 640,
+      "height": 400,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.1215,
+      "expect": {
+        "minIoU": 0.85,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "小字号文字，验证文字选区的最小可识别尺寸",
+      "tags": [
+        "small-text"
+      ]
+    },
+    {
+      "id": "text_on_complex_bg",
+      "tool": "text",
+      "image": "images/text_on_complex_bg.png",
+      "mask": "masks/text_on_complex_bg.png",
+      "preview": "previews/text_on_complex_bg.png",
+      "annotation": "annotations/text_on_complex_bg.json",
+      "width": 1280,
+      "height": 800,
+      "instanceIds": [
+        1
+      ],
+      "selectedRatio": 0.1774,
+      "expect": {
+        "minIoU": 0.88,
+        "maxPixelDiffRatio": 0.05
+      },
+      "note": "复杂背景上的文字，验证文字与背景分离",
+      "tags": [
+        "noise"
+      ]
+    }
+  ]
+}

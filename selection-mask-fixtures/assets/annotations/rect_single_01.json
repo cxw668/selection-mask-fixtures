@@ -1,0 +1,13 @@
+{
+  "id": "rect_single_01",
+  "tool": "rectangle",
+  "rectangles": [
+    {
+      "id": 1,
+      "x": 230,
+      "y": 144,
+      "w": 640,
+      "h": 440
+    }
+  ]
+}
